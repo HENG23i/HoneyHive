@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · Service Desk</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='portal.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('sign_in_page') }}">Service Desk</a>
+    {% if g.portal_session %}
+      <nav aria-label="Workspace">
+        <a href="{{ url_for('records') }}" {% if request.endpoint in ('records', 'view_record') %}aria-current="page"{% endif %}>Cases</a>
+        <a href="{{ url_for('reports') }}" {% if request.endpoint == 'reports' %}aria-current="page"{% endif %}>Reports</a>
+      </nav>
+      <form method="post" action="{{ url_for('sign_out') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf }}">
+        <button class="secondary" type="submit">Sign out</button>
+      </form>
+    {% endif %}
+  </header>
+  <main {% block main_class %}{% endblock %}>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

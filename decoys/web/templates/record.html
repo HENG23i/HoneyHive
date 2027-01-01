@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}{{ code }}{% endblock %}
+{% block content %}
+  <a href="{{ url_for('records') }}">Back to cases</a>
+  <h1>{{ record[0] }}</h1>
+  <section class="card" aria-label="Case details">
+    <dl>
+      <div><dt>Case ID</dt><dd>{{ code }}</dd></div>
+      <div><dt>Category</dt><dd>{{ record[1] }}</dd></div>
+      <div><dt>Status</dt><dd><span class="status">{{ record[2] }}</span></dd></div>
+    </dl>
+    <h2>Case notes</h2>
+    <p>{{ record[3] }}</p>
+  </section>
+{% endblock %}

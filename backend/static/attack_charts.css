@@ -1,0 +1,40 @@
+.hh-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.hh-chart-grid > section {
+  padding: 16px;
+  border: 1px solid #dbe2ea;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #17253a;
+}
+
+.hh-chart-row {
+  display: grid;
+  grid-template-columns: 110px minmax(50px, 1fr) 35px;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+  font-size: 12px;
+}
+
+.hh-chart-track {
+  height: 15px;
+  background: #e5e7eb;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.hh-chart-fill {
+  height: 100%;
+  background: #2563eb;
+  border-radius: 6px;
+}
+
+.hh-chart-row strong {
+  text-align: right;
+}

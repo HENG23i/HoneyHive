@@ -1,0 +1,12 @@
+.hhdb-panel { margin: 18px 0; padding: 16px; border: 1px solid #78909c; border-radius: 4px; }
+.hhdb-panel p { line-height: 1.6; }
+.hhdb-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.hhdb-actions button { margin: 0; }
+.hhdb-rows > details { padding: 16px 0; border-top: 1px solid #78909c; }
+.hhdb-panel summary { cursor: pointer; overflow-wrap: anywhere; padding: 8px 0; }
+.hhdb-fields { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(0, 3fr); gap: 8px 20px; }
+.hhdb-fields dt { font-weight: 600; }
+.hhdb-fields dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hhdb-timeline > li { margin: 14px 0; padding: 8px; border-left: 2px solid #38b6a4; }
+.hhdb-panel button:focus-visible, .hhdb-panel summary:focus-visible { outline: 2px solid #38b6a4; outline-offset: 3px; }
+@media (max-width: 600px) { .hhdb-fields { grid-template-columns: 1fr; } .hhdb-fields dd { margin-bottom: 10px; } }

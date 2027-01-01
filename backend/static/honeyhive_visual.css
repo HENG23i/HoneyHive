@@ -1,0 +1,190 @@
+/* Shared SOC presentation. Use rem so larger browser text settings still work.
+   The existing workspace and dialogs retain their visibility and event handlers. */
+html.hh-soc {
+  --soc-bg:#0b111c; --soc-side:#0e1623; --soc-surface:#121d2c;
+  --soc-raised:#1c293b; --soc-line:#304057; --soc-text:#eff4fc; --soc-muted:#b4c3d6;
+  --soc-accent:#ffc05b; --soc-blue:#81bbff; --soc-high:#ff868b;
+  --soc-medium:#ffc05b; --soc-low:#68dda2;
+  --hh-ssh:#65adff; --hh-web:#b99bff; --hh-db:#41d6b4;
+  --hh-gutter:clamp(.85rem,2vw,2.25rem);
+}
+html.hh-soc body {font:1.125rem/1.58 "Segoe UI",system-ui,sans-serif}
+html.hh-soc :is(#socShell,#hhSessionChat,#hhChatEvidence,dialog) :is(button,select,input,textarea) {
+  font-size:1.0625rem!important; line-height:1.4; border-radius:.5rem;
+  min-height:2.75rem; max-width:100%; overflow-wrap:anywhere;
+}
+html.hh-soc :is(button,summary,a,input,select,textarea,[tabindex]):focus-visible {
+  outline:3px solid var(--soc-accent); outline-offset:2px;
+}
+html.hh-soc #socShell :is(h1,h2,h3,h4,summary,dt,dd,li) {overflow-wrap:anywhere}
+html.hh-soc #socShell h1 {font-size:clamp(1.65rem,2.4vw,2.2rem);line-height:1.18;letter-spacing:-.025em}
+html.hh-soc #socShell h2,html.hh-soc dialog h2 {font-size:1.45rem;line-height:1.3}
+html.hh-soc #socShell h3,html.hh-soc dialog h3 {font-size:1.25rem;line-height:1.4}
+html.hh-soc #socShell h4,html.hh-soc dialog h4 {font-size:1.125rem}
+html.hh-soc #socShell :is(.soc-section-heading p,.soc-note,.soc-data-note,.soc-empty,.soc-limit-note p,.soc-operation-ai,.soc-footer,.soc-strip-note,.soc-side-note,.soc-range,.soc-source-line,.soc-source-line strong,.soc-source-line>span,.soc-observation-top,.soc-observation .soc-mono,.soc-risk-label,.soc-service-badge,small,.soc-filter-label,#attackResultCount,#hhSourceStatus,#hhSourceNote,.hhgm-caption,.hh-overall-muted) {
+  font-size:1rem;line-height:1.5;
+}
+html.hh-soc #socShell .soc-section-heading {align-items:center;flex-wrap:wrap}
+html.hh-soc #socShell .soc-section-heading button {white-space:normal;max-width:100%}
+html.hh-soc #socShell .soc-observation strong {font-size:1.1rem;white-space:normal;overflow-wrap:anywhere}
+html.hh-soc .soc-observation-top {flex-wrap:wrap}
+html.hh-soc #socShell .soc-existing :is(p,li,dd,dt,summary,.hgp-definitions) {font-size:1.1rem;line-height:1.6}
+html.hh-soc #socShell .soc-existing>summary {font-size:1.25rem;font-weight:650}
+html.hh-soc #socShell :is(pre,#aiReport),html.hh-soc dialog pre {font-size:1rem!important}
+
+/* Navigation, search and keyboard targets. Keep the existing collapsed state. */
+@media(min-width:741px){
+  html.hh-soc .soc-shell:not(.soc-nav-collapsed){grid-template-columns:clamp(14rem,18vw,17rem) minmax(0,1fr)}
+}
+html.hh-soc .soc-brand-mark {
+  color:#151922;background:var(--soc-accent);border:none;width:2.35rem;height:2.6rem;
+  font-size:1.48rem;clip-path:polygon(50% 0,98% 25%,98% 75%,50% 100%,2% 75%,2% 25%);
+}
+html.hh-soc .soc-brand-copy strong{font-size:1.56rem}
+html.hh-soc .soc-brand-copy span{display:none}
+html.hh-soc .soc-nav-caption,html.hh-soc .soc-breadcrumb{font-size:.925rem;letter-spacing:.09em;color:var(--soc-muted)}
+html.hh-soc #socShell .soc-nav-link{white-space:normal;color:#c0cddd;padding:.75rem .65rem;line-height:1.35}
+html.hh-soc .soc-nav-link svg{width:1.35rem;height:1.35rem}
+html.hh-soc #socShell .soc-nav-link[aria-current=page] {
+  color:#ffcb74;background:#30271d;border-color:#634b2e;border-left:3px solid var(--soc-accent);
+}
+html.hh-soc .soc-topbar{flex-wrap:wrap;gap:.85rem;background:var(--soc-side);padding:1.25rem var(--hh-gutter)}
+html.hh-soc .soc-page-heading{flex:1 1 15rem;min-width:0}
+html.hh-soc .soc-range {max-width:100%;min-width:0}
+html.hh-soc .soc-global-search {display:flex;gap:.35rem;width:auto;flex:0 1 23rem;max-width:100%;min-width:0}
+html.hh-soc .soc-global-search input{padding:.6rem .75rem;flex:1;min-width:0}
+html.hh-soc .soc-global-search .soc-search-button{position:static;border:1px solid var(--soc-line);padding:.5rem .65rem;color:#bbdaff}
+html.hh-soc #socRefreshEvents{margin:0;white-space:normal;background:var(--soc-raised);border-color:#455a73;color:var(--soc-text)}
+html.hh-soc .soc-scope-bar{padding:.75rem var(--hh-gutter);flex-wrap:wrap;font-size:1rem;color:var(--soc-muted)}
+html.hh-soc .soc-scope-bar>*{min-width:0;overflow-wrap:anywhere}
+html.hh-soc .soc-feed-status[data-state=ready]::before{background:var(--soc-low)}
+html.hh-soc .soc-pages{padding:1.5rem var(--hh-gutter) 0}
+html.hh-soc #socShell #hhChatLaunch,html.hh-soc #hhSessionChat #hhChatSend,
+html.hh-soc #socShell #fastInvestigateBtn,html.hh-soc #hhChatLaunch{
+  color:#18130a!important;background:var(--soc-accent)!important;border:1px solid #efae42!important;
+  font-weight:700;padding:.6rem 1rem;font-size:1.0625rem;border-radius:.5rem;height:auto;
+}
+html.hh-soc :is(#hhChatLaunch,#hhChatSend,#fastInvestigateBtn):hover:not(:disabled){filter:brightness(1.12)}
+
+/* Keep every all-history metric reachable without an outer scrollbar. */
+html.hh-soc .cards.soc-kpi{
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;
+  margin:1.25rem var(--hh-gutter) 0;padding:.65rem;
+  border:1px solid var(--soc-line);background:var(--soc-surface);border-radius:.85rem;overflow:visible;
+}
+html.hh-soc #socShell .soc-kpi .card{min-width:0;width:auto;padding:.6rem clamp(.45rem,1vw,1rem);border:0;border-radius:.5rem}
+html.hh-soc #socShell .soc-kpi .card p{font-size:1rem;color:#c6d3e4;white-space:normal;overflow-wrap:anywhere;line-height:1.35;margin-bottom:.4rem}
+html.hh-soc #socShell .soc-kpi .card h2{font-size:clamp(1.8rem,2.4vw,2.4rem);margin-top:auto}
+html.hh-soc [data-metric=sshCount],html.hh-soc #socService-ssh,html.hh-soc #socServiceTab-ssh{--service:var(--hh-ssh)}
+html.hh-soc [data-metric=webCount],html.hh-soc #socService-web,html.hh-soc #socServiceTab-web{--service:var(--hh-web)}
+html.hh-soc [data-metric=databaseCount],html.hh-soc #socService-database,html.hh-soc #socServiceTab-database{--service:var(--hh-db)}
+html.hh-soc [data-metric=highRisk]{--service:var(--soc-high)}
+html.hh-soc [data-metric=mediumRisk]{--service:var(--soc-medium)}
+html.hh-soc [data-metric=lowRisk]{--service:var(--soc-low)}
+html.hh-soc .soc-kpi [data-metric]:not([data-metric=totalEvents]) p::before {
+  content:"";display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.45rem;background:var(--service);
+}
+html.hh-soc .soc-strip-note{padding:.7rem var(--hh-gutter) 0;color:var(--soc-muted)}
+html.hh-soc .soc-kpi-item:focus-within{outline:3px solid var(--soc-accent)}
+html.hh-soc #socShell .soc-kpi-link{position:absolute;inset:0;width:100%;height:100%;padding:0}
+
+/* Give the working views a common surface and space for readable evidence. */
+html.hh-soc #socShell :is(#socView-monitoring>.soc-existing,#socServiceRefreshContent,#socView-intelligence>.soc-existing,#socView-investigation>.soc-existing,#socView-operations>.soc-existing,#socOpsLocalHealth,#socOpsTable){
+  background:var(--soc-surface);border:1px solid var(--soc-line);border-radius:.85rem;
+  padding:clamp(.8rem,1.5vw,1.5rem);margin:0 0 1.25rem;min-width:0;color:var(--soc-text);
+}
+html.hh-soc #socShell :is(.soc-scroll,.hh-table-scroll,.hat-table-wrap){
+  max-width:100%;overflow:auto;overscroll-behavior-inline:contain;border-radius:.6rem;
+}
+html.hh-soc #socShell :is(th,td){font-size:1.0625rem;line-height:1.5;padding:.85rem 1rem}
+html.hh-soc #socShell th{background:#1b2a3d;color:#d0def0;font-weight:650}
+html.hh-soc #socShell td{border-color:#2c394c}
+html.hh-soc #socShell td details summary{max-width:26rem}
+html.hh-soc #attackFilters{align-items:end;max-width:100%}
+html.hh-soc #attackFilters>*{min-width:0;max-width:100%}
+html.hh-soc #attackPagination {flex-wrap:wrap}
+html.hh-soc #socShell .soc-sort-heading{padding:.25rem 0}
+html.hh-soc #socShell .soc-risk{font-weight:650}
+html.hh-soc .soc-drawer{width:min(38rem,100vw)}
+html.hh-soc .soc-drawer-top{flex-wrap:wrap}
+html.hh-soc dialog .soc-evidence-fields :is(dd,dt){font-size:1.0625rem;overflow-wrap:anywhere}
+html.hh-soc .soc-tabs,html.hh-soc .hat-nav{flex-wrap:wrap;gap:.55rem;padding-bottom:.8rem;overflow:visible}
+html.hh-soc #socShell .soc-tab{white-space:normal;border:1px solid var(--soc-line);padding:.65rem 1rem}
+html.hh-soc #socShell .soc-tab[aria-selected=true]{background:#1d2c41;border-color:var(--service);color:var(--service)}
+html.hh-soc #socShell :is(.soc-inline-metrics,.hat-metrics,.cards:not(.soc-kpi)){
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.75rem;border:0;
+}
+html.hh-soc #socShell :is(.soc-inline-metrics>div,.hat-metric,.cards:not(.soc-kpi)>.card){
+  background:#172436;border:1px solid var(--soc-line);padding:1rem;min-width:0;border-radius:.6rem;width:auto;overflow-wrap:anywhere;
+}
+html.hh-soc #socShell :is(.soc-inline-metrics dt,.hat-metric span,.cards:not(.soc-kpi)>.card p){font-size:1rem}
+html.hh-soc #socShell :is(.soc-inline-metrics dd,.hat-metric strong,.cards:not(.soc-kpi)>.card h2){font-size:1.7rem}
+html.hh-soc #socShell .hhdb-panel{border-color:var(--soc-line);border-radius:.7rem}
+html.hh-soc #socShell :is(.hhdb-rows,#socWebSessions)>details{padding:.75rem 0;border-top:1px solid var(--soc-line)}
+html.hh-soc #socShell .hhdb-timeline>li{border-left:3px solid var(--service,var(--soc-blue));padding:.65rem 1rem;background:#162538}
+html.hh-soc #socShell .hhdb-timeline{padding-left:1.7rem}
+html.hh-soc #socShell #hhSources #hhGeoIpTools,html.hh-soc #socShell #hhGeoMapSection{
+  background:#111b29;border-radius:.75rem;max-width:100%;
+}
+html.hh-soc #hhGeoMapCanvas{border-radius:.6rem}
+html.hh-soc #socShell #unifiedInvestigation>div>div:first-child{border-radius:.75rem!important;background:#16263a!important}
+html.hh-soc #socShell .hh-overall-section{background:#142031;border-color:var(--soc-line);padding:clamp(.8rem,1.5vw,1.6rem)}
+html.hh-soc #socShell .hh-overall-section p{max-width:78ch}
+html.hh-soc .hh-overall-status{border:1px solid #456078;color:#d0e4ff}
+html.hh-soc #socOpsLocalHealth form{display:flex;gap:.8rem;align-items:end;flex-wrap:wrap;margin:1.25rem 0}
+html.hh-soc #socOpsLocalHealth form label{max-width:100%}
+html.hh-soc #socOpsLocalToken{display:block;width:22rem}
+
+/* Chat and its evidence drawer live outside the main panel on some pages. */
+html.hh-soc #hhSessionChat,html.hh-soc #hhChatEvidence{font-size:1.125rem;background:var(--soc-surface);color:var(--soc-text)}
+html.hh-soc #hhSessionChat{width:min(90rem,96vw);height:94dvh}
+html.hh-soc #hhSessionChat h2,html.hh-soc #hhChatEvidence h2{font-size:1.45rem}
+html.hh-soc #hhSessionChat h3,html.hh-soc #hhChatEvidence h3{font-size:1.24rem}
+html.hh-soc #hhSessionChat :is(h4,.hhchat-reply,.hhchat-question,.hhchat-welcome p,.hhchat-reply p){font-size:1.125rem;line-height:1.65}
+html.hh-soc #hhSessionChat :is(.hhchat-note,.hhchat-header .hhchat-note,.hhchat-message-label,.hhchat-extra,.hhchat-user,.hhchat-outcome,.hhchat-brief-text,.hhchat-selection strong,.hhchat-selection small,.hhchat-row-source,label,summary),
+html.hh-soc #hhChatEvidence :is(dl,li,pre){font-size:1rem;line-height:1.55}
+html.hh-soc #hhSessionChat .hhchat-selection small{color:var(--soc-muted)}
+html.hh-soc #hhSessionChat :is(.hhchat-header,.hhchat-header-actions,.hhchat-selection-title,.hhchat-brief-heading,.hhchat-pagination,.hhchat-composer){flex-wrap:wrap;min-width:0}
+html.hh-soc #hhSessionChat .hhchat-composer textarea{flex:1 1 12rem}
+html.hh-soc #hhSessionChat .hhchat-citation{min-height:2.15rem;min-width:2.15rem}
+html.hh-soc #hhSessionChat .hhchat-reply{max-width:74ch}
+html.hh-soc #hhSessionChat .hhchat-selection.is-selected{background:#1f3249;border-color:#638dc3;box-shadow:inset 3px 0 var(--soc-blue)}
+html.hh-soc #hhSessionChat .hhchat-question{background:#23374f}
+html.hh-soc #hhSessionChat .hhchat-welcome{max-width:36rem}
+html.hh-soc #hhSessionChat :is(.hhchat-selection-header,#hhChatForm){max-height:30dvh;overflow:auto}
+html.hh-soc #hhSessionChat .hhchat-header{max-height:19dvh;overflow:auto}
+html.hh-soc #hhSessionChat aside{overflow:auto}
+html.hh-soc #hhChatSelections{min-height:7rem}
+html.hh-soc #hhChatEvidence{width:min(38rem,100vw)}
+html.hh-soc #hhChatEvidence .hhchat-header{flex-wrap:wrap}
+@media(min-width:761px){
+  html.hh-soc #hhSessionChat .hhchat-layout{grid-template-columns:clamp(17rem,26vw,22rem) minmax(0,1fr)}
+}
+@media(max-width:80rem){
+  html.hh-soc .cards.soc-kpi{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html.hh-soc #socShell .soc-kpi .card:first-child{grid-row:span 2;justify-content:center}
+  html.hh-soc #socShell .soc-kpi .card:first-child h2{margin-top:0}
+}
+@media(max-width:740px){
+  html.hh-soc .soc-sidebar,html.hh-soc .soc-nav-collapsed .soc-sidebar{grid-template-columns:minmax(0,1fr)}
+  html.hh-soc .soc-sidebar .soc-nav{flex-wrap:wrap;overflow:visible}
+  html.hh-soc #socShell .soc-nav-link{flex:1 1 12rem;min-width:0}
+  html.hh-soc .soc-topbar .soc-page-heading{flex:1 1 calc(100% - 4rem)}
+  html.hh-soc .soc-global-search{flex:1 1 100%}
+  html.hh-soc .soc-range{flex:1 1 8rem}
+  html.hh-soc .soc-tabs{flex-wrap:wrap}
+  html.hh-soc #socShell .soc-tab{flex:1 1 8rem}
+  html.hh-soc #socShell #attackFilters>input{min-width:0!important;width:100%;flex-basis:100%!important}
+  html.hh-soc #socShell #attackFilters select{width:100%}
+  html.hh-soc #socShell #attackFilters label{flex:1 1 10rem}
+}
+@media(max-width:40rem){
+  html.hh-soc .cards.soc-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html.hh-soc #socShell .soc-kpi .card:first-child{grid-row:auto;grid-column:1/-1}
+  html.hh-soc #hhSessionChat{width:100vw;height:100dvh}
+  html.hh-soc .soc-evidence-fields,html.hh-soc #hhChatEvidence dl{grid-template-columns:minmax(0,1fr);gap:.3rem}
+  html.hh-soc :is(.soc-evidence-fields,#hhChatEvidence dl) dd{margin-bottom:1rem}
+  html.hh-soc .soc-source-line{display:flex;flex-wrap:wrap;overflow-wrap:anywhere}
+  html.hh-soc #hhSources #hhGeoIpTools{padding:.7rem}
+  html.hh-soc #hhSources .hgp-form input{min-width:0;width:100%}
+}

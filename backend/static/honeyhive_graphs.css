@@ -1,0 +1,33 @@
+html.hh-soc .hvHidden{display:none!important}
+html.hh-soc .soc-overview-grid.hvMain{display:block;background:none;border:0}
+html.hh-soc .hvMain .soc-chart-area{padding:0}
+html.hh-soc .hvGrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(21rem,1fr);gap:1.2rem;margin:1rem 0;min-width:0}
+html.hh-soc .hvBox,html.hh-soc .hvRecent,html.hh-soc .hvExtra,html.hh-soc .hvDialog{background:#121d2c;color:#eff5ff;border:1px solid #344459;border-radius:14px;padding:clamp(15px,2vw,28px);min-width:0;overflow-wrap:anywhere}
+html.hh-soc .hvExtra{margin:1rem 0}
+html.hh-soc .hvGrid h3,html.hh-soc .hvDialog h3{font-size:1.4rem!important;margin:0 0 .65rem;line-height:1.35}
+html.hh-soc .hvGrid :is(p,span,button,select,summary,h4),html.hh-soc .hvDialog :is(p,li,code),html.hh-soc .hvExtra summary{font-size:1.0625rem!important;line-height:1.55}
+html.hh-soc .hvGrid p,html.hh-soc .hvDialog p{color:#bfcee0;margin:.45rem 0 1rem}
+.hvWide{grid-column:1/-1}.hvLegend,.hvSplit,.hvPair{display:flex;align-items:center;flex-wrap:wrap;gap:1rem}.hvKey:before{content:'';display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.45em;background:var(--ink)}
+.hvPlot svg{width:100%;display:block;font-size:17px}.hvPlot circle{cursor:pointer}.hvPlot circle:focus{stroke:white;stroke-width:3}
+.hvSplit{justify-content:space-evenly;margin-top:1.4rem}.hvRing{width:min(12rem,95%);aspect-ratio:1;border-radius:50%;display:grid;place-items:center}.hvRing>div{background:#121d2c;width:76%;height:76%;border-radius:50%;display:grid;place-content:center;text-align:center}.hvRing strong{font-size:1.8rem}.hvList{flex:1;min-width:min(100%,13rem)}
+html.hh-soc .hvPair,html.hh-soc .hvLane{width:100%;margin:0;padding:.75rem .45rem;text-align:left;background:transparent;border:0;border-bottom:1px solid #334459;justify-content:space-between;color:#edf5ff}
+html.hh-soc button:is(.hvPair,.hvLane):hover{background:#263951}
+.hvScroll{overflow:auto;max-width:100%}.hvLanes{min-width:580px}.hvLane{display:grid!important;grid-template-columns:13rem 1fr 5rem;align-items:center;gap:1rem}.hvLane>span:last-child{text-align:right}
+.hvTrack{position:relative;height:32px;margin:0 9px;background:repeating-linear-gradient(90deg,#39485a 0 1px,transparent 1px 20%);border-right:1px solid #39485a}.hvTrack i{position:absolute;top:7px;height:18px;min-width:4px;border-radius:5px}.hvTrack .hvPoint{min-width:14px;height:14px;border-radius:50%;transform:translateX(-50%);top:9px}
+.hvMeter{display:grid;grid-template-columns:1fr auto;gap:.45rem;margin:.7rem 0 1rem}.hvMeter>div{grid-column:1/-1;background:#29384b;border-radius:6px;height:12px}.hvMeter i{display:block;height:100%;border-radius:inherit}
+.hvHeat{display:grid;grid-template-columns:3rem repeat(12,minmax(2.2rem,1fr));gap:4px;text-align:center;min-width:max-content}.hvHeat span{padding:.3rem;border-radius:4px}
+html.hh-soc .hvDialog{width:min(580px,94vw);max-height:85vh;overflow:auto;margin:auto}.hvDialog::backdrop{background:#050912c7}.hvDialog li{margin:1.2rem 0}.hvDialog code{white-space:normal}
+html.hh-soc .hvRecent .soc-recent-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem}
+@media(max-width:1180px){html.hh-soc .hvGrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:470px){.hvPlot svg{min-width:340px}.hvPlot{overflow:auto}}
+
+.hvTicks{display:flex;justify-content:space-between;color:#c3cede}.hvLanes{min-width:680px}
+html.hh-soc #socShell .hvGrid .hvRing strong{font-size:2rem}
+html.hh-soc #socShell .hvGrid .hvHeat span{font-size:1rem!important}
+html.hh-soc #socShell .hvGrid .hvLane{white-space:normal}
+html.hh-soc #socShell .hvGrid .hvPlot text{font-size:17px}
+html.hh-soc .hvDialog{position:fixed;inset:0}
+html.hh-soc .hvDialog:not([open]){display:none}
+html.hh-soc #socShell #hvAsk{background:#ffc05b;color:#151922;font-weight:700;border:1px solid #ffc05b;padding:.6rem 1rem}
+html.hh-soc #socShell :is(.soc-breadcrumb,.soc-nav-caption,.soc-side-note,.soc-footer,#hhChartStatus,.soc-ai-summary p){font-size:1rem!important}
+html.hh-soc #socShell .hvGrid .hvLane{grid-template-columns:13rem minmax(0,1fr) 5rem}

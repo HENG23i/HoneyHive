@@ -1,0 +1,40 @@
+/* HoneyHive map styles; scoped to this feature. */
+#hhGeoMapSection{margin:20px 0 0;padding:18px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#17253a}
+#hhGeoMapSection h3{margin:0 0 8px;font-size:19px}
+#hhGeoMapSection p{line-height:1.5}
+#hhGeoMapSection .hhgm-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#hhGeoMapSection .hhgm-toolbar button{padding:9px 13px;border:1px solid #cbd5e1;border-radius:7px;background:#f1f5f9;color:#17253a;cursor:pointer}
+#hhGeoMapSection .hhgm-layers{display:flex;flex-wrap:wrap;gap:8px 16px;border:0;padding:0;margin:0;min-inline-size:0}
+#hhGeoMapSection .hhgm-layers legend{font-size:13px;font-weight:600;margin-bottom:8px;padding:0}
+#hhGeoMapSection .hhgm-layers label{display:inline-flex;align-items:center;gap:6px;min-height:32px;cursor:pointer}
+#hhGeoMapSection .hhgm-layers input{accent-color:#2563eb}
+#hhGeoMapSection[data-mode="test"] #hhGeoMapTest{accent-color:#b45309}
+#hhGeoMapFitStatus{font-size:13px;margin:0}
+#hhGeoMapSection button:disabled{opacity:.5;cursor:not-allowed}
+#hhGeoMapSection button:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+#hhGeoMapStatus{padding:10px 12px;border-left:3px solid #1d4ed8;background:#eff6ff;overflow-wrap:anywhere}
+#hhGeoMapSection[data-mode="test"] #hhGeoMapStatus{border-color:#b45309;background:#fffbeb}
+#hhGeoMapCanvas{height:380px;width:100%;border:1px solid #cbd5e1;border-radius:8px;background:#e2e8f0;isolation:isolate;box-sizing:border-box;z-index:0}
+#hhGeoMapSection .hhgm-caption,#hhGeoMapTileStatus{font-size:13px;color:#475569}
+#hhGeoMapSection .hhgm-popup{white-space:normal;overflow-wrap:anywhere;line-height:1.4;color:#17253a}
+#hhGeoMapSection .hhgm-popup p{margin:6px 0}
+#hhGeoMapSection .leaflet-control-attribution{font-size:11px;background:rgba(255,255,255,.95);color:#17253a;max-width:100%;white-space:normal}
+#hhGeoMapSection .leaflet-control-attribution a{color:#075985}
+@media(max-width:600px){#hhGeoMapSection{padding:12px}#hhGeoMapCanvas{height:310px}.hhgm-toolbar button{flex-grow:1}}
+
+#hhGeoMapSection #hhGeoPicker:not([hidden]){display:grid;gap:.4rem;margin:1rem 0;font-size:1.0625rem;font-weight:600}
+#hhGeoPicker select{width:100%;max-width:100%;min-width:0;padding:.65rem;font-size:1.0625rem}
+#hhGeoMapSection #hhGeoSelection[hidden],#hhGeoMapSection #hhGeoPicker[hidden]{display:none!important}
+#hhGeoSelection{box-sizing:border-box;width:100%;min-width:0;border:1px solid #40556f;border-left:4px solid #79baff;background:#152336;color:#f3f7fc;border-radius:12px;padding:clamp(14px,2vw,26px);margin:1rem 0;white-space:normal;word-break:normal;overflow-wrap:break-word;text-align:left}
+#hhGeoMapSection[data-mode=test] #hhGeoSelection{border-left-color:#ffc05b}
+#hhGeoSelection .hhgm-kind{color:#9bcbff;font-size:1rem;font-weight:650}
+#hhGeoMapSection[data-mode=test] .hhgm-kind{color:#ffca73}
+#hhGeoSelection #hhGeoClose{float:right;margin:0 0 .5rem .75rem;color:#fff;background:#25364d;padding:.45rem .9rem}
+html.hh-soc #socShell #hhGeoSelection h4{clear:both;margin:.4rem 0 1rem;font-size:1.5rem;line-height:1.35;color:#fff;overflow-wrap:break-word}
+#hhGeoSelection dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem;margin:1rem 0}
+#hhGeoSelection dl>div{min-width:0}
+html.hh-soc #socShell #hhGeoSelection dt{font-size:1rem;color:#b6c7da;font-weight:500}
+html.hh-soc #socShell #hhGeoSelection dd{margin:0;font-size:1.15rem;color:#fff;font-weight:600;overflow-wrap:anywhere}
+html.hh-soc #socShell #hhGeoSelection p{font-size:1.0625rem;line-height:1.55;color:#c6d5e4;overflow-wrap:normal;word-break:normal;margin:.75rem 0}
+#hhGeoSelection details{border-top:1px solid #40556f;padding-top:.7rem}
+#hhGeoSelection summary{cursor:pointer;color:#9bcbff;font-size:1.0625rem}

@@ -1,0 +1,138 @@
+/* Scoped to the existing HoneyHive chat. No dashboard-wide selectors. */
+#hhSessionChat,#hhChatEvidence{box-sizing:border-box;color:#e1eaf2;background:#101c29;border:1px solid #3c576b;border-radius:14px;font:14px/1.5 system-ui,sans-serif;padding:0;box-shadow:0 24px 90px #0008}
+#hhSessionChat{width:min(1180px,96vw);height:min(850px,94dvh);max-width:96vw;max-height:94dvh;overflow:hidden;overflow:clip}
+#hhSessionChat[open]{display:flex;flex-direction:column}
+#hhSessionChat::backdrop,#hhChatEvidence::backdrop{background:#020913b8}
+#hhSessionChat *,#hhSessionChat *::before,#hhSessionChat *::after{box-sizing:border-box}
+#hhSessionChat [hidden]{display:none!important}
+#hhSessionChat h2,#hhSessionChat h3,#hhSessionChat h4,#hhSessionChat p{margin:0}
+#hhSessionChat h2{font-size:20px;font-weight:650;letter-spacing:-.3px}
+#hhSessionChat h3{font-size:17px;font-weight:650}
+#hhSessionChat h4{font-size:13px;margin:12px 0 5px}
+#hhSessionChat p,#hhSessionChat dd{overflow-wrap:anywhere}
+#hhSessionChat .hhchat-header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-bottom:1px solid #2a4052;background:#132231}
+#hhSessionChat .hhchat-header .hhchat-note{margin-top:2px}
+#hhSessionChat .hhchat-header-actions{display:flex;align-items:center;gap:14px}
+#hhSessionChat button,#hhChatLaunch{font:inherit;font-size:12px;line-height:1.4;padding:8px 12px;border-radius:7px;border:1px solid #375e6c;background:#18414a;color:#d7faf5;cursor:pointer;margin:0;transition:background .12s,border-color .12s}
+#hhSessionChat button:hover:not(:disabled){background:#21535a;border-color:#5baea5}
+#hhSessionChat button:disabled{opacity:.45;cursor:default}
+#hhSessionChat button:focus-visible,#hhSessionChat input:focus-visible,#hhSessionChat select:focus-visible,#hhSessionChat textarea:focus-visible,#hhSessionChat summary:focus-visible,#hhSessionChat li:focus{outline:2px solid #6cddcb;outline-offset:3px}
+#hhSessionChat .hhchat-quiet{background:transparent;border-color:#344b5e;color:#b9cbd8}
+#hhSessionChat .hhchat-layout{flex:1;display:grid;grid-template-columns:242px minmax(0,1fr);min-height:0;overflow:hidden;overflow:clip}
+#hhSessionChat aside{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0;background:#0d1925;border-right:1px solid #2a4052;padding:18px 14px 12px}
+#hhSessionChat label{display:block;font-size:12px;font-weight:600;margin-bottom:7px;color:#bacbda}
+#hhSessionChat select,#hhSessionChat input,#hhSessionChat textarea{font:inherit;font-size:13px;min-width:0;width:100%;border:1px solid #3b5367;border-radius:7px;background:#0c1723;color:#e4edf4;padding:9px 10px;margin:0}
+#hhSessionChat select{margin-bottom:10px}
+#hhSessionChat .hhchat-search{display:flex;gap:5px}
+#hhSessionChat .hhchat-search button{padding:7px 9px}
+#hhChatSelections{flex:1;min-height:0;overflow-y:auto;scrollbar-gutter:stable;display:flex;flex-direction:column;gap:6px}
+#hhSessionChat .hhchat-selection{width:100%;flex:none;text-align:left;padding:11px 10px;background:transparent;border:1px solid transparent;color:#c9d8e4;display:flex;flex-direction:column;gap:4px}
+#hhSessionChat .hhchat-selection strong{font-weight:550;font-size:12px;white-space:normal}
+#hhSessionChat .hhchat-selection .hhchat-row-source{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#a2bacb;font-size:12px}
+#hhSessionChat .hhchat-selection small{color:#809aad;font-size:10px}
+#hhSessionChat .hhchat-selection.is-selected{border-color:#4f9c99;background:#17333e;box-shadow:inset 3px 0 #6bd4c2}
+#hhSessionChat .hhchat-selection.is-selected strong{color:#dcfff7}
+#hhSessionChat .hhchat-pagination{display:flex;gap:7px;justify-content:space-between}
+#hhSessionChat .hhchat-pagination button{flex:1}
+#hhSessionChat .hhchat-main{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;overflow:clip}
+#hhSessionChat .hhchat-selection-header{flex:none;padding:17px 24px 13px;border-bottom:1px solid #2a4052;background:#12202d}
+#hhSessionChat .hhchat-selection-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+#hhChatSelection{min-width:0;overflow-wrap:anywhere}
+#hhSessionChat .hhchat-change{flex-shrink:0}
+#hhChatSelection:focus{outline:none}
+#hhSessionChat .hhchat-brief-heading{display:flex;align-items:center;gap:10px;min-width:0}
+#hhSessionChat .hhchat-outcome{font-size:12px;color:#f0ca8b;font-weight:600;flex:none;max-width:100%;overflow-wrap:anywhere}
+#hhSessionChat .hhchat-user{font-size:12px;color:#b9cfdd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#hhSessionChat .hhchat-brief-text{font-size:13px;line-height:1.5;color:#bfcfdc;margin:6px 0}
+#hhSessionChat .hhchat-note{font-size:11px;line-height:1.5;color:#98b0c2}
+#hhSessionChat .hhchat-source{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hhSessionChat .hhchat-toolbar{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px;align-items:center}
+#hhSessionChat .hhchat-toolbar button{font-size:11px;padding:6px 10px}
+#hhSessionChat .hhchat-coverage{font-size:11px;padding:4px 0;text-align:left;background:transparent;border:0;color:#e8c98f;margin-top:4px}
+#hhChatConversation{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:22px 24px;scrollbar-gutter:stable}
+#hhSessionChat .hhchat-welcome{margin:auto;max-width:390px;padding:30px 5px;text-align:center;color:#c1d1dd}
+#hhSessionChat .hhchat-welcome h3{font-size:18px;font-weight:550;margin-bottom:8px}
+#hhSessionChat .hhchat-welcome p{font-size:13px;color:#8eaabd;line-height:1.7}
+#hhSessionChat .hhchat-exchange{margin-bottom:28px}
+#hhSessionChat .hhchat-question{margin:0 0 17px auto;max-width:88%;width:fit-content;background:#1c3445;border:1px solid #304e62;border-radius:12px 12px 3px 12px;padding:10px 14px;font-size:13px}
+#hhSessionChat .hhchat-reply{font-size:14px;line-height:1.75}
+#hhSessionChat .hhchat-reply>p{margin-top:5px}
+#hhSessionChat .hhchat-report-sections{display:grid;gap:8px;margin:12px 0}
+#hhSessionChat .hhchat-report-sections section{padding:10px 12px;border:1px solid #2a4052;border-radius:7px;background:#132231}
+#hhSessionChat .hhchat-report-sections h4{margin:0 0 4px;color:#c8e3ed}
+#hhSessionChat .hhchat-report-sections p{white-space:pre-line}
+#hhSessionChat .hhchat-report-sections p+p{margin-top:5px}
+#hhSessionChat .hhchat-message-label{display:block;font-size:10px;letter-spacing:.7px;text-transform:uppercase;font-weight:650;color:#78cbbb}
+#hhSessionChat .hhchat-thinking{color:#98b0c2}
+#hhSessionChat .hhchat-error{color:#f3b3aa}
+#hhSessionChat .hhchat-citations{display:inline-flex;gap:3px;vertical-align:middle;margin-left:7px;flex-wrap:wrap}
+#hhSessionChat .hhchat-citation{font-size:10px;line-height:1.3;min-height:24px;min-width:24px;padding:2px 5px;background:#1a3344;color:#a9d9ef;border-color:#395d72;border-radius:4px}
+#hhSessionChat .hhchat-extra{margin-top:12px;font-size:12px;color:#a9c0d1;border-top:1px solid #243b4c;padding-top:8px}
+#hhSessionChat summary{cursor:pointer;color:#a7c5d6;font-size:12px}
+#hhSessionChat details p{margin:7px 0}
+#hhChatForm{flex:none;padding:12px 24px 12px;border-top:1px solid #2a4052;background:#111f2c}
+#hhSessionChat .hhchat-prompts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#hhSessionChat .hhchat-prompt{font-size:11px;background:transparent;border-color:#3b5467;color:#bacfdd;padding:6px 10px;border-radius:16px}
+#hhSessionChat .hhchat-composer{display:flex;align-items:flex-end;gap:8px}
+#hhSessionChat textarea{resize:none;height:66px;min-height:44px;max-height:96px;line-height:1.5}
+#hhChatSend{height:40px;min-width:62px}
+#hhChatStatus{padding-top:7px;max-height:40px;overflow:auto}
+#hhSessionChat .hhchat-change,#hhSessionChat .hhchat-back{display:none}
+#hhSessionChat .hhchat-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#hhChatEvidence{width:min(520px,96vw);height:100dvh;max-height:100dvh;max-width:96vw;margin:0 0 0 auto;inset:0 0 0 auto;border-radius:14px 0 0 14px;overflow:hidden}
+#hhChatEvidence[open]{display:flex;flex-direction:column}
+#hhChatEvidence .hhchat-header{padding:18px}
+#hhChatEvidence h2{font-size:18px}
+#hhChatEvidence .hhchat-evidence-body{flex:1;min-height:0;overflow-y:auto;padding:18px 22px}
+#hhChatEvidence dl{margin:0 0 16px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:7px;font-size:12px}
+#hhChatEvidence dt{color:#8faabd}#hhChatEvidence dd{margin:0;color:#d0dee8}
+#hhChatEvidence h3{font-size:14px;margin:22px 0 12px}
+#hhChatEvidence ol{list-style:none;padding:0;margin:0}
+#hhChatEvidence li{padding:14px 10px;border-left:2px solid #355365;margin:0 0 10px;background:#132332;font-size:12px;border-radius:0 6px 6px 0;overflow-wrap:anywhere}
+#hhChatEvidence li.is-highlighted{border-color:#83dac9;background:#1a3541}
+#hhChatEvidence li>p{margin-top:6px}
+#hhChatEvidence details{padding:8px 0}
+#hhChatEvidence .hhchat-row-open{margin-top:4px}
+#hhChatEvidence pre{white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.6 ui-monospace,monospace;background:#0b1621;padding:10px;border-radius:5px;max-height:260px;overflow:auto}
+@media(max-width:760px){
+ #hhSessionChat{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;border:0;margin:0}
+ #hhSessionChat .hhchat-header{padding:13px 16px}
+ #hhSessionChat h2{font-size:18px}
+ #hhSessionChat .hhchat-header .hhchat-note{font-size:10px}
+ #hhSessionChat .hhchat-layout{display:flex}
+ #hhSessionChat aside{display:none;border:0;width:100%}
+ #hhSessionChat .hhchat-main{width:100%}
+ #hhSessionChat.hhchat-choosing aside{display:flex}
+ #hhSessionChat.hhchat-choosing .hhchat-main{display:none}
+ #hhSessionChat .hhchat-change,#hhSessionChat .hhchat-back{display:block;font-size:10px;padding:6px 8px;background:transparent;color:#a8c6d6}
+ #hhSessionChat .hhchat-back{align-self:flex-start}
+ #hhSessionChat .hhchat-selection-header{padding:12px 16px}
+ #hhSessionChat .hhchat-selection-title{margin-bottom:7px}
+ #hhSessionChat h3{font-size:16px}
+ #hhSessionChat .hhchat-brief-heading{flex-wrap:wrap;gap:2px 10px}
+ #hhSessionChat .hhchat-user{max-width:100%}
+ #hhSessionChat .hhchat-brief-text{font-size:12px}
+ #hhChatConversation{padding:16px}
+ #hhSessionChat .hhchat-welcome{padding:20px 0}
+ #hhChatForm{padding:11px 16px 12px}
+ #hhSessionChat textarea{font-size:16px}
+ #hhSessionChat .hhchat-prompts{gap:6px}
+ #hhSessionChat .hhchat-prompt{font-size:10px;padding:6px 9px}
+ #hhChatEvidence{width:100vw;max-width:100vw;border-radius:0}
+ #hhChatEvidence .hhchat-evidence-body{padding:16px}
+ #hhChatEvidence dl{grid-template-columns:95px minmax(0,1fr)}
+}
+@media(max-height:600px){
+ #hhSessionChat .hhchat-header{padding-top:8px;padding-bottom:8px}
+ #hhSessionChat .hhchat-header .hhchat-note{display:none}
+ #hhSessionChat .hhchat-selection-header{padding-top:8px;padding-bottom:8px}
+ #hhSessionChat .hhchat-selection-header .hhchat-note{display:none}
+ #hhSessionChat .hhchat-brief-text{margin:3px 0;font-size:11px}
+ #hhSessionChat .hhchat-toolbar{margin-top:6px}
+ #hhSessionChat .hhchat-selection-title{margin-bottom:4px}
+ #hhSessionChat .hhchat-prompts{margin-bottom:7px;gap:4px}
+ #hhSessionChat .hhchat-prompt{padding:4px 8px}
+ #hhChatForm{padding-top:8px;padding-bottom:8px}
+ #hhSessionChat textarea{height:44px}
+ #hhSessionChat .hhchat-welcome{padding:5px 0}
+}

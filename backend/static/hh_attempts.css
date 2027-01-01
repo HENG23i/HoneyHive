@@ -1,0 +1,9 @@
+#hhAttempts {background:#121d2c;color:#edf4ff;border:1px solid #344459;border-radius:14px;padding:clamp(1rem,2vw,1.8rem);margin-bottom:1.5rem;overflow-wrap:anywhere}
+#hhAttempts>div:first-child {display:flex;align-items:center;flex-wrap:wrap;gap:.75rem}
+#hhAttempts h2 {margin:0 auto 0 0}
+#hhAttempts :is(select,button) {max-width:100%;margin:0}
+html.hh-soc #socShell #hhAttempts :is(p,li,summary,strong) {font-size:1.1rem;line-height:1.55}
+#hhAttempts p {color:#c4d2e2;margin:.6rem 0}
+#hhAttempts details {border-top:1px solid #344459;padding:.8rem 0}
+#hhAttempts summary {color:#ffcc75;cursor:pointer}
+#hhAttempts li {margin:.8rem 0}

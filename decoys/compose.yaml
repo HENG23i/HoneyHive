@@ -1,0 +1,164 @@
+name: honeyhive-submission-decoys
+
+x-owner: &owner
+  org.honeyhive.submission-root: "${HH_ROOT:?Start with bash decoys/start.sh}"
+
+services:
+  ssh:
+    image: cowrie/cowrie:3.1.11
+    container_name: honey_ssh
+    labels: *owner
+    restart: unless-stopped
+    group_add: ["${HH_GID:?Start with bash decoys/start.sh}"]
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid
+    command: [/cowrie/cowrie-env/bin/twistd, -n, --umask=0027, --pidfile=, --logger, cowrie.python.logfile.stdoutLogger, cowrie]
+    ports: ["127.0.0.1:2222:2222"]
+    volumes:
+      - type: bind
+        source: "${HH_ROOT}/logs/cowrie-var"
+        target: /cowrie/cowrie-git/var
+        bind: { create_host_path: false }
+      - type: bind
+        source: "${HH_ROOT}/.functional-decoys/cowrie-etc"
+        target: /cowrie/cowrie-git/etc
+        read_only: true
+        bind: { create_host_path: false }
+    healthcheck:
+      test:
+        - CMD
+        - /cowrie/cowrie-env/bin/python3
+        - -B
+        - -c
+        - "from pathlib import Path; paths = [Path('/proc/net/tcp'), Path('/proc/net/tcp6')]; assert any(row.split()[1].endswith(':08AE') and row.split()[3] == '0A' for path in paths if path.exists() for row in path.read_text().splitlines()[1:])"
+      interval: 5s
+      timeout: 4s
+      retries: 8
+    mem_limit: 256m
+    pids_limit: 64
+    networks: [ssh]
+
+  web:
+    build: ./web
+    container_name: honey_web
+    labels: *owner
+    restart: unless-stopped
+    user: "${HH_UID:?Start with bash decoys/start.sh}:${HH_GID}"
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid
+    ports: ["127.0.0.1:8081:8081"]
+    environment:
+      HONEYPOT_LOG_DIR: /logs
+    volumes:
+      - type: bind
+        source: "${HH_ROOT}/logs/web"
+        target: /logs
+        bind: { create_host_path: false }
+      - type: bind
+        source: "${HH_ROOT}/.functional-decoys/web-credentials.json"
+        target: /run/honeyhive/credentials
+        read_only: true
+        bind: { create_host_path: false }
+    healthcheck:
+      test: [CMD, python, -B, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/login', timeout=2).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 6
+    mem_limit: 192m
+    pids_limit: 48
+    networks: [web]
+
+  database:
+    build: ./database
+    container_name: honey_db
+    labels: *owner
+    restart: unless-stopped
+    ports: ["127.0.0.1:3306:3306"]
+    environment:
+      MARIADB_ROOT_HOST: localhost
+      MARIADB_ROOT_PASSWORD_FILE: /run/honeyhive/credentials/database-root-password
+      MARIADB_USER: reader
+      MARIADB_PASSWORD_FILE: /run/honeyhive/credentials/database-password
+    volumes:
+      - data:/var/lib/mysql
+      - audit:/var/log/honeyhive
+      - type: bind
+        source: "${HH_ROOT}/.functional-decoys/database-root-password"
+        target: /run/honeyhive/credentials/database-root-password
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: "${HH_ROOT}/.functional-decoys/database-password"
+        target: /run/honeyhive/credentials/database-password
+        read_only: true
+        bind: { create_host_path: false }
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 5s
+      timeout: 4s
+      retries: 18
+      start_period: 20s
+    mem_limit: 512m
+    pids_limit: 100
+    networks: [database]
+
+  audit:
+    build:
+      context: ./database
+      dockerfile: Dockerfile.bridge
+    container_name: honeyhive_database_audit
+    labels: *owner
+    restart: unless-stopped
+    user: "${HH_UID}:${HH_GID}"
+    group_add: ['23306']
+    network_mode: none
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    environment:
+      PYTHONUNBUFFERED: '1'
+    volumes:
+      - audit:/audit:ro
+      - type: bind
+        source: "${HH_ROOT}/logs/database"
+        target: /evidence
+        bind: { create_host_path: false }
+      - type: bind
+        source: "${HH_ROOT}/.functional-decoys/audit-state"
+        target: /state
+        bind: { create_host_path: false }
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -B
+        - -c
+        - "import os; assert os.access('/audit/audit.csv', os.R_OK) and os.access('/state', os.W_OK) and os.access('/evidence', os.W_OK) and (not os.path.exists('/evidence/database_events.jsonl') or os.access('/evidence/database_events.jsonl', os.W_OK))"
+      interval: 5s
+      timeout: 4s
+      retries: 6
+    mem_limit: 128m
+    pids_limit: 32
+
+networks:
+  ssh:
+    labels: *owner
+  web:
+    labels: *owner
+  database:
+    labels: *owner
+
+volumes:
+  data:
+    labels: *owner
+  audit:
+    labels: *owner

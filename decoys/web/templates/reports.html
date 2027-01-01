@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+  <h1>Case status report</h1>
+  <dl class="metrics">
+    {% for status, total in totals.items() %}
+      <div class="card"><dt>{{ status }} cases</dt><dd>{{ total }}</dd></div>
+    {% endfor %}
+  </dl>
+  <a href="{{ url_for('records') }}">View service cases</a>
+{% endblock %}

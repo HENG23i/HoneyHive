@@ -1,0 +1,30 @@
+.hh-overall { min-width: 0; }
+.hh-overall-controls { display: flex; flex-wrap: wrap; gap: .6rem; margin: .8rem 0; }
+.hh-overall-section { margin: .8rem 0; padding: 1rem; border: 1px solid #7893a950; border-radius: .65rem; min-width: 0; }
+.hh-overall-section h3 { margin: 0 0 .7rem; }
+.hh-overall-section h4 { margin: .9rem 0 .45rem; }
+.hh-overall-section p { margin: .5rem 0; overflow-wrap: anywhere; }
+.hh-overall-section a { color: inherit; text-underline-offset: .17rem; overflow-wrap: anywhere; }
+.hh-overall-section ul { padding-inline-start: 1.35rem; }
+.hh-overall-section li + li { margin-top: .32rem; }
+.hh-overall-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .65rem; margin-top: .8rem; }
+.hh-overall-metric { display: grid; gap: .2rem; align-content: start; padding: .65rem; border-radius: .45rem; background: #7893a91a; }
+.hh-overall-metric strong { font-size: 1.5rem; }
+.hh-overall-metric small, .hh-overall-muted { font-size: .9rem; }
+.hh-overall-disclosure { padding: .65rem .15rem; border-top: 1px solid #7893a94f; scroll-margin-top: 2rem; }
+.hh-overall-disclosure.hh-overall-section { padding: 1rem; }
+.hh-overall-disclosure summary { cursor: pointer; font-weight: 650; overflow-wrap: anywhere; }
+.hh-overall-status { display: inline-block; padding: .3rem .5rem; background: #7893a920; border-radius: .3rem; overflow-wrap: anywhere; }
+.hh-overall-header .hh-overall-scope { margin-top: .8rem; font-weight: 650; }
+.hh-overall-finding { padding: .8rem 0; }
+.hh-overall-finding + .hh-overall-finding { border-top: 1px solid #7893a94f; }
+.hh-overall-finding:first-of-type { padding-top: 0; }
+.hh-overall-finding h4 { margin-top: 0; }
+.hh-overall-next-step { margin-top: .75rem; }
+.hh-overall-limit { font-size: .9rem; padding-inline-start: .7rem; border-inline-start: 2px solid #7893a970; }
+.hh-overall-evidence-list { margin: .65rem 0; padding-inline-start: 1.35rem; }
+.hh-overall-evidence { padding: .4rem .55rem; overflow-wrap: anywhere; }
+.hh-overall-evidence > * { display: block; margin-bottom: .2rem; }
+.hh-overall-evidence code { white-space: pre-wrap; }
+.hh-overall-disclosure button { margin: .25rem .3rem .25rem 0; }
+.hh-overall-section a:focus-visible, .hh-overall-disclosure summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
